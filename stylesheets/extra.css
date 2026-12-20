@@ -635,3 +635,19 @@
   [data-md-color-scheme="slate"] .md-typeset :is(.example-inline, .example-block) > :is(.admonition-title, summary)::before {
     background-color: var(--md-typeset-a-color);
   }
+
+/* 新增：固定在顶部的 "under construction" 横幅，见 overrides/main.html。 */
+/* New: the "under construction" banner fixed at the top, see overrides/main.html. */
+.site-banner {
+  padding: .25rem .8rem;
+  background: #ffd54f;
+  color: #000000de;
+  font-size: .7rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.md-typeset :target {
+  --md-scroll-margin: 5.1rem;
+}
