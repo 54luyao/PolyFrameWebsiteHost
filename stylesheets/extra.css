@@ -640,12 +640,17 @@
 /* New: the "under construction" banner fixed at the top, see overrides/main.html. */
 .site-banner {
   padding: .25rem .8rem;
-  background: #ffd54f;
+  background: #e0e0e0;
   color: #000000de;
   font-size: .7rem;
   font-weight: 500;
   line-height: 1rem;
   text-align: center;
+}
+
+[data-md-color-scheme="slate"] .site-banner {
+  background: #424242;
+  color: #ffffffde;
 }
 
 .md-typeset :target {
