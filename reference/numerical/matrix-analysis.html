@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / Matrix Analysis</div>
 
 <h1 id="matrix-analysis"><img src="../../components/MatrixAnalysis.png" class="ref-icon" alt=""> Matrix Analysis<a class="headerlink" href="#matrix-analysis" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Matrix Analysis</code></span><span>Location <code>Numerical</code>, section 3</span></div>
+<div class="ref-meta"><span>Nickname <code>MatrixAnalysis</code></span><span>Location <code>Numerical</code>, section 3</span></div>
 
 <div class="ref-description"><p>Analyze whether a form diagram is in equilibrium with some of its external forces. The internal edges are treated as bars with pin joints, and their forces are solved by least squares from the equilibrium equations of the vertices that are not supported.</p><ul><li>In Equilibrium: The bars balance the loads (R2 above 0.999).</li><li>Not In Equilibrium: They do not. The forces are only the closest solution, and Deformed Line (DL) shows where the form tends to move.</li></ul></div>
 
@@ -3831,17 +3831,17 @@
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>Form diagram to analyze</p></div></div>
 <div class="ref-row"><div class="ref-name">Support <span class="ref-nick">(S)</span></div><div class="ref-type">Point <span class="ref-access">list</span></div><div class="ref-text"><p>Points that mark the supports. Vertices within 0.0001 model units of them are fixed</p></div></div>
-<div class="ref-row"><div class="ref-name">Force Indices <span class="ref-nick">(FI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the external forces to apply, positive only. Their magnitudes are the areas of their dual faces. If not provided, no force is applied</p></div></div>
+<div class="ref-row"><div class="ref-name">Force ID <span class="ref-nick">(FI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the external forces to apply, positive only. Their magnitudes are the areas of their dual faces. If not provided, no force is applied</p></div></div>
 <div class="ref-row"><div class="ref-name">Displacement Factor <span class="ref-nick">(DF)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Scale of the movement in Deformed Line (DL). At 1, the average movement is 0.2 of the average edge length</p><p class="ref-default">Default: <code>1</code></p></div></div>
 </div>
 
 <h2 id="output" class="ref-title">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
-<div class="ref-row"><div class="ref-name">Force Magnitudes <span class="ref-nick">(N)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Forces in the internal edges, one per edge, with compression positive and tension negative</p></div></div>
-<div class="ref-row"><div class="ref-name">Deformed Line <span class="ref-nick">(DL)</span></div><div class="ref-type">Line <span class="ref-access">list</span></div><div class="ref-text"><p>Internal edges as lines, in the same order as Force Magnitudes (N). If not in equilibrium, the ends are moved along the residual forces. This shows the tendency, not real displacements</p></div></div>
+<div class="ref-row"><div class="ref-name">Force <span class="ref-nick">(N)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Forces in the internal edges, one per edge, with compression positive and tension negative</p></div></div>
+<div class="ref-row"><div class="ref-name">Deformed Line <span class="ref-nick">(DL)</span></div><div class="ref-type">Line <span class="ref-access">list</span></div><div class="ref-text"><p>Internal edges as lines, in the same order as Force (N). If not in equilibrium, the ends are moved along the residual forces. This shows the tendency, not real displacements</p></div></div>
 <div class="ref-row"><div class="ref-name">Static Indeterminacy <span class="ref-nick">(S)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Static indeterminacy: the number of independent self-stress states</p></div></div>
-<div class="ref-row"><div class="ref-name">Kinematic DOF <span class="ref-nick">(K)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Kinematic degrees of freedom: the number of independent ways the vertices can move without changing edge lengths, including rigid motions</p></div></div>
+<div class="ref-row"><div class="ref-name">Kinematic Indeterminacy <span class="ref-nick">(K)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Kinematic degrees of freedom: the number of independent ways the vertices can move without changing edge lengths, including rigid motions</p></div></div>
 </div>
 
 <h2 id="example-files" class="ref-title">Example files<a class="headerlink" href="#example-files" title="Permanent link">&para;</a></h2>

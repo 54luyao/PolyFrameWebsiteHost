@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="display-vertex-id.html" class="md-nav__link">
+      <a href="display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="face-to-brep.html" class="md-nav__link">
+      <a href="pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="pfcell-to-brep.html" class="md-nav__link">
+      <a href="pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#check-elements">Check Elements</a> / Inspect PFCell</div>
 
 <h1 id="inspect-pfcell"><img src="../../components/InspectPFCell.png" class="ref-icon" alt=""> Inspect PFCell<a class="headerlink" href="#inspect-pfcell" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Inspect PFCell</code></span><span>Location <code>Check Elements</code>, section 2</span></div>
+<div class="ref-meta"><span>Nickname <code>InspectPFCell</code></span><span>Location <code>Check Elements</code>, section 2</span></div>
 
 <div class="ref-description"><p>Show the properties of a PFCell (C) and the elements around it.</p></div>
 
@@ -3839,9 +3839,9 @@
 <div class="ref-row"><div class="ref-name">Mesh <span class="ref-nick">(M)</span></div><div class="ref-type">Mesh</div><div class="ref-text"><p>Mesh of the cell</p></div></div>
 <div class="ref-row"><div class="ref-name">Centroid <span class="ref-nick">(P)</span></div><div class="ref-type">Point</div><div class="ref-text"><p>Average of the vertices of the cell</p></div></div>
 <div class="ref-row"><div class="ref-name">External <span class="ref-nick">(Ex)</span></div><div class="ref-type">Boolean</div><div class="ref-text"><p>In a force diagram, true for the global cell. In a form diagram, true for cells at the boundary, which are not closed</p></div></div>
-<div class="ref-row"><div class="ref-name">PFVertices <span class="ref-nick">(V)</span></div><div class="ref-type"><a href="../basic-param/pfvertex.html">PFVertex</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Vertices of the cell</p></div></div>
-<div class="ref-row"><div class="ref-name">PFEdges <span class="ref-nick">(E)</span></div><div class="ref-type"><a href="../basic-param/pfedge.html">PFEdge</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Edges of the cell, as half-edges</p></div></div>
-<div class="ref-row"><div class="ref-name">PFFaces <span class="ref-nick">(F)</span></div><div class="ref-type"><a href="../basic-param/pfface.html">PFFace</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Faces of the cell, as half-faces</p></div></div>
+<div class="ref-row"><div class="ref-name">PFVertex <span class="ref-nick">(V)</span></div><div class="ref-type"><a href="../basic-param/pfvertex.html">PFVertex</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Vertices of the cell</p></div></div>
+<div class="ref-row"><div class="ref-name">PFEdge <span class="ref-nick">(E)</span></div><div class="ref-type"><a href="../basic-param/pfedge.html">PFEdge</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Edges of the cell, as half-edges</p></div></div>
+<div class="ref-row"><div class="ref-name">PFFace <span class="ref-nick">(F)</span></div><div class="ref-type"><a href="../basic-param/pfface.html">PFFace</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Faces of the cell, as half-faces</p></div></div>
 <div class="ref-row"><div class="ref-name">Dual <span class="ref-nick">(D)</span></div><div class="ref-type"><a href="../basic-param/pfvertex.html">PFVertex</a> <span class="ref-access">list</span></div><div class="ref-text"><p>Dual vertex of the cell. For the global cell, one external vertex for each external force</p></div></div>
 </div>
 

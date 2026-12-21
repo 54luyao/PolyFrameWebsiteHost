@@ -193,10 +193,6 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://polyframe.org/reference/check-elements/display-face-id.html</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
          <loc>https://polyframe.org/reference/check-elements/display-pfcell-id.html</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -213,15 +209,15 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://polyframe.org/reference/check-elements/display-vertex-id.html</loc>
+         <loc>https://polyframe.org/reference/check-elements/display-pfface-id.html</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://polyframe.org/reference/check-elements/display-pfvertex-id.html</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
          <loc>https://polyframe.org/reference/check-elements/explode-pfoam.html</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://polyframe.org/reference/check-elements/face-to-brep.html</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
@@ -253,11 +249,15 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://polyframe.org/reference/check-elements/pfface-to-brep.html</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://polyframe.org/reference/check-elements/select-pfedge-with-cursor.html</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
-         <loc>https://polyframe.org/reference/check-elements/select-vertex-with-cursor.html</loc>
+         <loc>https://polyframe.org/reference/check-elements/select-pfvertex-with-cursor.html</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

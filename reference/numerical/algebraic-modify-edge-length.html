@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,16 +3822,16 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / Algebraic Modify Edge Length</div>
 
 <h1 id="algebraic-modify-edge-length"><img src="../../components/AlgebraicModifyEdgeLength.png" class="ref-icon" alt=""> Algebraic Modify Edge Length<a class="headerlink" href="#algebraic-modify-edge-length" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Algebraic Modify Edge Length</code></span><span>Location <code>Numerical</code>, section 2</span></div>
+<div class="ref-meta"><span>Nickname <code>AlgebraicModifyEdgeLength</code></span><span>Location <code>Numerical</code>, section 2</span></div>
 
 <div class="ref-description"><p>Generate a new form or force diagram from an algebraic PFoam (APF) by changing the target lengths of some edges. The result is the solution closest to these targets. All edges keep their directions, and existing constraints are kept. Use Algebraic Edge Constraints to set exact lengths.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
-<div class="ref-row"><div class="ref-name">Algebraic Solution <span class="ref-nick">(APF)</span></div><div class="ref-type"><a href="../basic-param/algebraicpfoam.html">AlgebraicPFoam</a></div><div class="ref-text"><p>Algebraic form or force diagram, usually from Algebraic Dual</p></div></div>
-<div class="ref-row"><div class="ref-name">Edge Indices <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the edges to change, positive only, without duplicates. IDs that do not exist are ignored</p></div></div>
-<div class="ref-row"><div class="ref-name">Weights <span class="ref-nick">(W)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Weights of the edges, one per ID, or a single value for all of them. The target length of an edge is its weight times Scale (S). Edges not listed have the weight 1</p></div></div>
+<div class="ref-row"><div class="ref-name">Algebraic PFoam <span class="ref-nick">(APF)</span></div><div class="ref-type"><a href="../basic-param/algebraicpfoam.html">AlgebraicPFoam</a></div><div class="ref-text"><p>Algebraic form or force diagram, usually from Algebraic Dual</p></div></div>
+<div class="ref-row"><div class="ref-name">PFEdge ID <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the edges to change, positive only, without duplicates. IDs that do not exist are ignored</p></div></div>
+<div class="ref-row"><div class="ref-name">Weight <span class="ref-nick">(W)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Weights of the edges, one per ID, or a single value for all of them. The target length of an edge is its weight times Scale (S). Edges not listed have the weight 1</p></div></div>
 <div class="ref-row"><div class="ref-name">Scale <span class="ref-nick">(S)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Target length of an edge with the weight 1, in model units</p><p class="ref-default">Default: <code>10</code></p></div></div>
 </div>
 

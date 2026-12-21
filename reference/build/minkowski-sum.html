@@ -1756,7 +1756,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#build">Build</a> / Minkowski Sum</div>
 
 <h1 id="minkowski-sum"><img src="../../components/MinkowskiSum.png" class="ref-icon" alt=""> Minkowski Sum<a class="headerlink" href="#minkowski-sum" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Minkowski Sum</code></span><span>Location <code>Build</code>, section 4</span></div>
+<div class="ref-meta"><span>Nickname <code>MinkowskiSum</code></span><span>Location <code>Build</code>, section 4</span></div>
 
 <div class="ref-description"><p>Minkowski sum of a form diagram and its force diagram. Each vertex of the form is replaced by its dual force cell, and the cells are linked along the form edges by prisms with the shape of the dual faces, so the size of each member shows its force.</p><p>In the preview, compression is blue, tension is red, and external forces are green. Larger forces have darker colors.</p></div>
 
@@ -3832,8 +3832,8 @@
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>PFoam to build the Minkowski sum from, form or force. It must have a dual</p></div></div>
 <div class="ref-row"><div class="ref-name">Form Factor <span class="ref-nick">(FmF)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Scale of the form diagram, from 0 to 1</p><p class="ref-default">Default: <code>1</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Force Factor <span class="ref-nick">(FcF)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Scale of the force cells. If below 0.001, no cells or links are created and only the form diagram is output</p><p class="ref-default">Default: <code>0.5</code></p></div></div>
-<div class="ref-row"><div class="ref-name">Point On Form <span class="ref-nick">(FmP)</span></div><div class="ref-type">Point</div><div class="ref-text"><p>Point of the form diagram that stays in place when the form is scaled</p></div></div>
-<div class="ref-row"><div class="ref-name">Point On Force <span class="ref-nick">(FcP)</span></div><div class="ref-type">Point</div><div class="ref-text"><p>Point of the force diagram that is placed on Point On Form (FmP)</p></div></div>
+<div class="ref-row"><div class="ref-name">Point On Form <span class="ref-nick">(FmP)</span></div><div class="ref-type">Point</div><div class="ref-text"><p>Point of the form diagram that stays in place when the form is scaled. If not provided, the first vertex of the form is used</p></div></div>
+<div class="ref-row"><div class="ref-name">Point On Force <span class="ref-nick">(FcP)</span></div><div class="ref-type">Point</div><div class="ref-text"><p>Point of the force diagram that is placed on Point On Form (FmP). If not provided, the first vertex of the force is used</p></div></div>
 </div>
 
 <h2 id="output" class="ref-title">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>

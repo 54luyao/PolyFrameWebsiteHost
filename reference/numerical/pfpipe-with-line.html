@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,24 +3822,24 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / PFPipe With Line</div>
 
 <h1 id="pfpipe-with-line"><img src="../../components/PFPipeWithLine.png" class="ref-icon" alt=""> PFPipe With Line<a class="headerlink" href="#pfpipe-with-line" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>PFPipe With Color</code></span><span>Location <code>Numerical</code>, section 3</span></div>
+<div class="ref-meta"><span>Nickname <code>PFPipeWithLine</code></span><span>Location <code>Numerical</code>, section 3</span></div>
 
 <div class="ref-description"><p>Create pipes along lines, so that the pipe sizes show the forces. The radius changes linearly with the magnitude of the force. Positive forces (compression) are blue and negative forces (tension) are red, and larger forces have darker colors. Use PFPipe for a form diagram.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
-<div class="ref-row"><div class="ref-name">Lines <span class="ref-nick">(L)</span></div><div class="ref-type">Line <span class="ref-access">list</span></div><div class="ref-text"><p>Axes of the pipes</p></div></div>
-<div class="ref-row"><div class="ref-name">Forces <span class="ref-nick">(N)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Forces, one per line, with compression positive and tension negative. They should not all have the same magnitude</p></div></div>
-<div class="ref-row"><div class="ref-name">MinR <span class="ref-nick">(R0)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Radius of the pipe with the smallest force, in model units. Must be positive</p></div></div>
-<div class="ref-row"><div class="ref-name">MaxR <span class="ref-nick">(R1)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Radius of the pipe with the largest force, in model units. Must be positive</p></div></div>
+<div class="ref-row"><div class="ref-name">Line <span class="ref-nick">(L)</span></div><div class="ref-type">Line <span class="ref-access">list</span></div><div class="ref-text"><p>Axes of the pipes</p></div></div>
+<div class="ref-row"><div class="ref-name">Force <span class="ref-nick">(N)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Forces, one per line, with compression positive and tension negative. If all magnitudes are equal, the average of Min Radius (R0) and Max Radius (R1) is used</p></div></div>
+<div class="ref-row"><div class="ref-name">Min Radius <span class="ref-nick">(R0)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Radius of the pipe with the smallest force, in model units. Must be positive</p></div></div>
+<div class="ref-row"><div class="ref-name">Max Radius <span class="ref-nick">(R1)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Radius of the pipe with the largest force, in model units. Must be positive</p></div></div>
 </div>
 
 <h2 id="output" class="ref-title">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
-<div class="ref-row"><div class="ref-name">Pipes <span class="ref-nick">(P)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Pipes, one Brep per line</p></div></div>
-<div class="ref-row"><div class="ref-name">Colors <span class="ref-nick">(C)</span></div><div class="ref-type">Colour <span class="ref-access">list</span></div><div class="ref-text"><p>Colors of the pipes</p></div></div>
+<div class="ref-row"><div class="ref-name">Pipe <span class="ref-nick">(P)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Pipes, one Brep per line</p></div></div>
+<div class="ref-row"><div class="ref-name">Color <span class="ref-nick">(C)</span></div><div class="ref-type">Colour <span class="ref-access">list</span></div><div class="ref-text"><p>Colors of the pipes</p></div></div>
 </div>
 
 <h2 id="example-files" class="ref-title">Example files<a class="headerlink" href="#example-files" title="Permanent link">&para;</a></h2>

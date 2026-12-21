@@ -1756,7 +1756,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#build">Build</a> / Change Global Cell</div>
 
 <h1 id="change-global-cell"><img src="../../components/ChangeGlobalCell.png" class="ref-icon" alt=""> Change Global Cell<a class="headerlink" href="#change-global-cell" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Change Global Cell</code></span><span>Location <code>Build</code>, section 3</span></div>
+<div class="ref-meta"><span>Nickname <code>ChangeGlobalCell</code></span><span>Location <code>Build</code>, section 3</span></div>
 
 <div class="ref-description"><p>Make another cell of a force diagram its global cell, whose faces represent the external forces. The former global cell becomes an ordinary cell, that is, a node of the form diagram. The form diagram is created again from the new force diagram.</p><p>If the new global cell is not the outermost cell, the members at the outermost cell are in tension. PFPerp cannot find such a form, so use Algebraic Dual instead. Use Display PFCell ID to find the ID of a cell.</p></div>
 
@@ -3830,7 +3830,7 @@
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">Force PFoam <span class="ref-nick">(Fc)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>Force diagram to change</p></div></div>
-<div class="ref-row"><div class="ref-name">Global Cell <span class="ref-nick">(CI)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>ID of the PFCell to use as the new global cell</p></div></div>
+<div class="ref-row"><div class="ref-name">Global Cell ID <span class="ref-nick">(CI)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>ID of the PFCell to use as the new global cell</p></div></div>
 </div>
 
 <h2 id="output" class="ref-title">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>

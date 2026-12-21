@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / Linear Optimization Solver</div>
 
 <h1 id="linear-optimization-solver"><img src="../../components/LinearOptimizationSolver.png" class="ref-icon" alt=""> Linear Optimization Solver<a class="headerlink" href="#linear-optimization-solver" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Linear Optimization Solver</code></span><span>Location <code>Numerical</code>, section 2</span></div>
+<div class="ref-meta"><span>Nickname <code>LinearOptimizationSolver</code></span><span>Location <code>Numerical</code>, section 2</span></div>
 
 <div class="ref-description"><p>Find edge lengths of an algebraic form diagram that are as even as possible, within the given limits. Linear programming minimizes the sum of the differences between each edge length and the average length. All edges keep their directions, and the existing constraints are kept.</p><p>The solver runs in the background. The message shows the solver, its progress, the solving time and the final value of the objective.</p></div>
 
@@ -3833,7 +3833,7 @@
 <div class="ref-row"><div class="ref-name">Min Edge Length <span class="ref-nick">(L0)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Minimum signed edge length, in model units. Compression edges have positive lengths and tension edges negative ones, so use 0 or more for compression only</p><p class="ref-default">Default: <code>-100000000</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Max Edge Length <span class="ref-nick">(L1)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Maximum signed edge length, in model units. With Min Unsigned Edge Length (LU), keep it as small as possible, as edges can end up too short by about 1e-6 of this value</p><p class="ref-default">Default: <code>100000</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Min Unsigned Edge Length <span class="ref-nick">(LU)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Minimum edge length regardless of sign, in model units, to prevent short edges. 0 means no limit. May fail if Max Edge Length (L1) is too large</p><p class="ref-default">Default: <code>0</code></p></div></div>
-<div class="ref-row"><div class="ref-name">Edge Mask <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the edges that the length limits and the objective apply to. The sign is ignored. If not provided, all internal edges are used</p></div></div>
+<div class="ref-row"><div class="ref-name">PFEdge ID <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">list</span></div><div class="ref-text"><p>IDs of the edges that the length limits and the objective apply to. The sign is ignored. If not provided, all internal edges are used</p></div></div>
 <div class="ref-row"><div class="ref-name">Tolerance <span class="ref-nick">(t)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Tolerance of the solver</p><p class="ref-default">Default: <code>0.1</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Min Distance <span class="ref-nick">(D0)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Minimum Manhattan distance |dx| + |dy| + |dz| between every two internal vertices, in model units. 0 means no limit. The straight-line distance can be as small as 0.58 times this value. Slow for diagrams with many vertices</p><p class="ref-default">Default: <code>0</code></p></div></div>
 </div>

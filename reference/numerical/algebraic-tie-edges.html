@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / Algebraic Tie Edges</div>
 
 <h1 id="algebraic-tie-edges"><img src="../../components/AlgebraicTieEdges.png" class="ref-icon" alt=""> Algebraic Tie Edges<a class="headerlink" href="#algebraic-tie-edges" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Algebraic Tie Edges</code></span><span>Location <code>Numerical</code>, section 1</span></div>
+<div class="ref-meta"><span>Nickname <code>AlgebraicTieEdges</code></span><span>Location <code>Numerical</code>, section 1</span></div>
 
 <div class="ref-description"><p>Tie edges of an algebraic form diagram together so that they have the same length. The ties are added to its equations, so all edges still keep their directions. Among the possible solutions, the one closest to all edges having the length Scale (S) is used. If the constraints cannot all be met, there is a warning and the result is only the closest solution.</p><ul><li>Inherited N prior constraints: The N constraints of the input are kept.</li><li>Cleared N prior constraints: The N constraints of the input are removed first.</li></ul></div>
 
@@ -3830,7 +3830,7 @@
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">Algebraic PFoam <span class="ref-nick">(APF)</span></div><div class="ref-type"><a href="../basic-param/algebraicpfoam.html">AlgebraicPFoam</a></div><div class="ref-text"><p>Algebraic form diagram, usually from Algebraic Dual. Force diagrams are not supported yet</p></div></div>
-<div class="ref-row"><div class="ref-name">PFEdge Indices <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">tree</span></div><div class="ref-text"><p>IDs of the edges to tie, as a data tree. The edges in each branch are tied together. Only positive IDs of internal edges are accepted</p></div></div>
+<div class="ref-row"><div class="ref-name">PFEdge ID <span class="ref-nick">(EI)</span></div><div class="ref-type">Integer <span class="ref-access">tree</span></div><div class="ref-text"><p>IDs of the edges to tie, as a data tree. The edges in each branch are tied together. Only positive IDs of internal edges are accepted</p></div></div>
 <div class="ref-row"><div class="ref-name">Scale <span class="ref-nick">(S)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Target length of the edges that the constraints leave free, in model units</p><p class="ref-default">Default: <code>10</code></p></div></div>
 </div>
 

@@ -1744,7 +1744,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3822,7 +3822,7 @@
 <div class="ref-path"><a href="../index.html">Components</a> / <a href="../index.html#numerical">Numerical</a> / Algebraic Dual</div>
 
 <h1 id="algebraic-dual"><img src="../../components/AlgebraicDual.png" class="ref-icon" alt=""> Algebraic Dual<a class="headerlink" href="#algebraic-dual" title="Permanent link">&para;</a></h1>
-<div class="ref-meta"><span>Nickname <code>Algebraic Dual</code></span><span>Location <code>Numerical</code>, section 1</span></div>
+<div class="ref-meta"><span>Nickname <code>AlgebraicDual</code></span><span>Location <code>Numerical</code>, section 1</span></div>
 
 <div class="ref-description"><p>Solve a form diagram from Force PFoam (Fc) algebraically. Every form edge is kept perpendicular to its dual face, and the edge lengths are the solution of the closing equations that is closest to all edges having the length Scale (S). The algebraic outputs are used by the other Numerical components.</p><ul><li>Self-stressed: no cell is used as the global cell, so the form has no external forces. This also happens when Fc has no global cell.</li></ul></div>
 
@@ -3830,7 +3830,7 @@
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">Force PFoam <span class="ref-nick">(Fc)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>Force diagram to solve the form from. Form diagrams are not accepted</p></div></div>
-<div class="ref-row"><div class="ref-name">Global Cell <span class="ref-nick">(CI)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>ID of the PFCell to use as the global cell, whose faces represent the external forces. If not provided, the global cell of Fc is used</p></div></div>
+<div class="ref-row"><div class="ref-name">Global Cell ID <span class="ref-nick">(CI)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>ID of the PFCell to use as the global cell, whose faces represent the external forces. If not provided, the global cell of Fc is used</p></div></div>
 <div class="ref-row"><div class="ref-name">Scale <span class="ref-nick">(S)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Target length of the form edges, in model units. A negative value mirrors the form and swaps compression and tension</p><p class="ref-default">Default: <code>10</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Flip <span class="ref-nick">(F)</span></div><div class="ref-type">Boolean</div><div class="ref-text"><p>If true, reverse all faces, edges and cells of Fc before solving. This swaps compression and tension without changing the shape of the form</p><p class="ref-default">Default: <code>False</code></p></div></div>
 </div>
@@ -3847,7 +3847,7 @@
 
 <div class="ref-card ref-menu">
 <div class="ref-row"><div class="ref-name">Display Edge Indices</div><div class="ref-text"></div></div>
-<div class="ref-row"><div class="ref-name">Self-stressed (No Global Cell). Global Cell (CI) is then ignored</div><div class="ref-text"></div></div>
+<div class="ref-row"><div class="ref-name">Self-stressed (No Global Cell). Global Cell ID (CI) is then ignored</div><div class="ref-text"></div></div>
 <div class="ref-row"><div class="ref-name">Cut Off Threshold</div><div class="ref-text">Singular values below this fraction of the largest one are treated as zero when solving the equations.</div></div>
 </div>
 

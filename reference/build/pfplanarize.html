@@ -1756,7 +1756,7 @@
   
   
   <span class="md-ellipsis">
-    PFMove Primal and Dual
+    PFMove Primal And Dual
     
   </span>
   
@@ -2927,29 +2927,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-face-id.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Display Face ID
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../check-elements/display-pfcell-id.html" class="md-nav__link">
         
   
@@ -3042,12 +3019,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/display-vertex-id.html" class="md-nav__link">
+      <a href="../check-elements/display-pfface-id.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Display Vertex ID
+    Display PFFace ID
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-elements/display-pfvertex-id.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Display PFVertex ID
     
   </span>
   
@@ -3134,12 +3134,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/select-vertex-with-cursor.html" class="md-nav__link">
+      <a href="../check-elements/select-pfvertex-with-cursor.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Select Vertex With Cursor
+    Select PFVertex With Cursor
     
   </span>
   
@@ -3249,12 +3249,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/face-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Face To Brep
+    PFCell To Brep
     
   </span>
   
@@ -3272,12 +3272,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../check-elements/pfcell-to-brep.html" class="md-nav__link">
+      <a href="../check-elements/pfface-to-brep.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    PFCell To Brep
+    PFFace To Brep
     
   </span>
   
@@ -3824,13 +3824,13 @@
 <h1 id="pfplanarize"><img src="../../components/PFPlanarize.png" class="ref-icon" alt=""> PFPlanarize<a class="headerlink" href="#pfplanarize" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>PFPlanarize</code></span><span>Location <code>Build</code>, section 3</span></div>
 
-<div class="ref-description"><p>Move vertices until every face is planar. In each iteration, every face is projected onto its best-fit plane, and the resulting vertex positions are averaged. A PFoam (PF) and Breps (B) can be planarized separately or at the same time.</p><p>Vertex, edge and face constraints stored in PF are considered. Edges with a target length keep their coefficient. The other edges are weakly held at their current length (coefficient 0.2) and kept above half the shortest edge length. These settings are temporary, so the output has the same constraints as the input.</p><p>Press Esc to stop early.</p></div>
+<div class="ref-description"><p>Move vertices until every face is planar. In each iteration, every face is projected onto its best-fit plane, and the resulting vertex positions are averaged. A PFoam (PF) and Brep (B) can be planarized separately or at the same time.</p><p>Vertex, edge and face constraints stored in PF are considered. Edges with a target length keep their coefficient. The other edges are weakly held at their current length (coefficient 0.2) and kept above half the shortest edge length. These settings are temporary, so the output has the same constraints as the input.</p><p>Press Esc to stop early.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>PFoam to planarize, form or force</p></div></div>
-<div class="ref-row"><div class="ref-name">Breps <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Breps to planarize together. Vertices within 0.1 model units of each other are merged</p></div></div>
+<div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Breps to planarize together. Vertices within 0.1 model units of each other are merged</p></div></div>
 <div class="ref-row"><div class="ref-name">Max Iteration <span class="ref-nick">(I)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Maximum number of iterations</p><p class="ref-default">Default: <code>500</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Deviation <span class="ref-nick">(D)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Allowed distance from a vertex to the plane of its face, in model units. The solver stops when no vertex moves more than this in one iteration</p><p class="ref-default">Default: <code>0.01</code></p></div></div>
 </div>
@@ -3839,7 +3839,7 @@
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>Planarized PFoam. Empty if PFoam (PF) is not provided</p></div></div>
-<div class="ref-row"><div class="ref-name">Breps <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Planarized faces, one Brep per face. Empty if Breps (B) is not provided</p></div></div>
+<div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Planarized faces, one Brep per face. Empty if Brep (B) is not provided</p></div></div>
 </div>
 
 
