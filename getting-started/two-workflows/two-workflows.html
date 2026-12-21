@@ -3861,9 +3861,18 @@
 <h1 id="two-workflows">Two workflows<a class="headerlink" href="#two-workflows" title="Permanent link">&para;</a></h1>
 <p>Both workflows start from a force diagram made with <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> and find a form in equilibrium. They differ in how they solve it.</p>
 <ul>
-<li>The <a href="../../form-finding/iterative-method/iterative-method.html">iterative method</a> moves the vertices step by step until the form fits the forces.</li>
-<li>The <a href="../../form-finding/algebraic-method/algebraic-method.html">algebraic method</a> solves the edge lengths from a system of linear equations.</li>
+<li>The <a href="../../form-finding/iterative-method/iterative-method.html">iterative method</a> starts from the dual: a form with the right connections but edges in any direction. It moves the vertices step by step until every edge is perpendicular to its face.</li>
+<li>The <a href="../../form-finding/algebraic-method/algebraic-method.html">algebraic method</a> starts from the perpendicular directions and solves the edge lengths <span class="arithmatex">\(\mathbf{q}\)</span> from linear equations, <span class="arithmatex">\(\mathbf{A}\mathbf{q} = \mathbf{0}\)</span>, so that the edges connect into the dual.</li>
 </ul>
+<figure>
+<p><img alt="" class="w120" src="methods.png" /></p>
+<figcaption>
+<p class="annotate">Left: the iterative method, dual first, then perpendicular. Right: the algebraic method, perpendicular first, then dual (1)</p>
+<ol>
+<li>Image adapted from: Y. Zhi, Y. Lu, and M. Akbarzadeh, “<a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/026%20Point%20Group%20Symmetry%20of%20Polyhedral%20Diagrams%20in%20Graphic%20Statics.pdf">Point group symmetry of polyhedral diagrams in graphic statics</a>,” in <em>Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes</em>, Turin, Italy, 2026. <a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/026%20Point%20Group%20Symmetry%20of%20Polyhedral%20Diagrams%20in%20Graphic%20Statics.pdf" title="Download PDF"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M208 48H96c-8.8 0-16 7.2-16 16v384c0 8.8 7.2 16 16 16h80v48H96c-35.3 0-64-28.7-64-64V64C32 28.7 60.7 0 96 0h133.5c17 0 33.3 6.7 45.3 18.7l122.5 122.6c12 12 18.7 28.3 18.7 45.3v149.5h-48v-128h-88c-39.8 0-72-32.2-72-72v-88zm140.1 112L256 67.9V136c0 13.3 10.7 24 24 24zM240 380h32c33.1 0 60 26.9 60 60s-26.9 60-60 60h-12v28c0 11-9 20-20 20s-20-9-20-20V400c0-11 9-20 20-20m32 80c11 0 20-9 20-20s-9-20-20-20h-12v40zm96-80h32c28.7 0 52 23.3 52 52v64c0 28.7-23.3 52-52 52h-32c-11 0-20-9-20-20V400c0-11 9-20 20-20m32 128c6.6 0 12-5.4 12-12v-64c0-6.6-5.4-12-12-12h-12v88zm76-108c0-11 9-20 20-20h48c11 0 20 9 20 20s-9 20-20 20h-28v24h28c11 0 20 9 20 20s-9 20-20 20h-28v44c0 11-9 20-20 20s-20-9-20-20z"/></svg></span></a> <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@inproceedings{Zhi-2026-Symmetry,&#10;    author = {Yefan Zhi and Yao Lu and Masoud Akbarzadeh},&#10;    title = {Point group symmetry of polyhedral diagrams in graphic statics},&#10;    booktitle = {Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes: Sustainability, Re-Use, and new Design Paradigms},&#10;    address = {Turin, Italy},&#10;    year = {2026}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ol>
+</figcaption>
+</figure>
 <figure>
 <table>
 <thead>
@@ -3880,13 +3889,28 @@
 <td><a class="clink" href="../../reference/numerical/algebraic-dual.html"><img src="../../components/AlgebraicDual.png" class="cin"> <code>Algebraic Dual</code></a></td>
 </tr>
 <tr>
+<td>How it solves</td>
+<td>Many small steps</td>
+<td>One system of linear equations</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slow</td>
+<td>Fast</td>
+</tr>
+<tr>
 <td>Accuracy</td>
 <td>Up to a chosen deviation</td>
 <td>Exact, unless over-constrained</td>
 </tr>
 <tr>
+<td>Results</td>
+<td>Easy to understand</td>
+<td>Can be counter-intuitive</td>
+</tr>
+<tr>
 <td>Compression and tension combined</td>
-<td>No</td>
+<td>No, compression only or tension only</td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -3901,8 +3925,8 @@
 </tr>
 <tr>
 <td>If constraints conflict</td>
-<td>A compromise, without exact equilibrium</td>
-<td>A warning, and the closest solution</td>
+<td>An approximate solution, a compromise between the constraints and equilibrium</td>
+<td>Fails: a warning, and the closest solution, not in equilibrium</td>
 </tr>
 <tr>
 <td>Exploring other solutions</td>
@@ -3925,7 +3949,6 @@
 <li>Start with the <strong>iterative</strong> method for a quick compression-only form, or if a support has to follow a curve or a free-form surface.</li>
 <li>Use the <strong>algebraic</strong> method for everything else, especially if you want tension members, exact results, or many design options.</li>
 </ul>
-<p>The algebraic method is usually also faster for large diagrams.</p>
 <figure>
 <p><img alt="" class="w110" src="comparison.png" /></p>
 <figcaption>
@@ -3941,6 +3964,8 @@
 <ul>
 <li>A. Nejur and M. Akbarzadeh, “<a href="https://doi.org/10.1016/j.cad.2021.103003">PolyFrame, Efficient Computation for 3D Graphic Statics</a>,” <em>Computer-Aided Design</em>, vol. 134, p. 103003, 2021. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Nejur-2021-Graphic-Statics,&#10;    author = {Nejur, Andrei and Akbarzadeh, Masoud},&#10;    title = {PolyFrame, Efficient Computation for 3D Graphic Statics},&#10;    journal = {Computer-Aided Design},&#10;    volume = {134},&#10;    pages = {103003},&#10;    year = {2021},&#10;    doi = {10.1016/j.cad.2021.103003}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
 <li>Y. Lu, M. Hablicsek, and M. Akbarzadeh, “<a href="https://doi.org/10.1016/j.cad.2023.103620">Algebraic 3D Graphic Statics with Edge and Vertex Constraints: A Comprehensive Approach to Extend the Solution Space for Polyhedral Form-Finding</a>,” <em>Computer-Aided Design</em>, vol. 166, p. 103620, 2024. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Lu-2024-Graphic-Statics,&#10;    author = {Lu, Yao and Hablicsek, M{&#92;&#39;a}rton and Akbarzadeh, Masoud},&#10;    title = {Algebraic 3D Graphic Statics with Edge and Vertex Constraints: A Comprehensive Approach to Extend the Solution Space for Polyhedral Form-Finding},&#10;    journal = {Computer-Aided Design},&#10;    volume = {166},&#10;    pages = {103620},&#10;    year = {2024},&#10;    doi = {10.1016/j.cad.2023.103620}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+<li>M. Hablicsek, M. Akbarzadeh, and Y. Guo, “<a href="https://doi.org/10.1016/j.cad.2018.08.003">Algebraic 3D graphic statics: Reciprocal constructions</a>,” <em>Computer-Aided Design</em>, vol. 108, pp. 30–41, 2019. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Hablicsek-2019-Graphic-Statics,&#10;    author = {Hablicsek, M{&#92;&#39;a}rton and Akbarzadeh, Masoud and Guo, Yi},&#10;    title = {Algebraic 3D graphic statics: Reciprocal constructions},&#10;    journal = {Computer-Aided Design},&#10;    volume = {108},&#10;    pages = {30-41},&#10;    year = {2019},&#10;    doi = {10.1016/j.cad.2018.08.003}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+<li>Y. Zhi, Y. Lu, and M. Akbarzadeh, “<a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/026%20Point%20Group%20Symmetry%20of%20Polyhedral%20Diagrams%20in%20Graphic%20Statics.pdf">Point group symmetry of polyhedral diagrams in graphic statics</a>,” in <em>Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes</em>, Turin, Italy, 2026. <a href="https://github.com/yefan-zhi/yefan-zhi-publications/blob/main/026%20Point%20Group%20Symmetry%20of%20Polyhedral%20Diagrams%20in%20Graphic%20Statics.pdf" title="Download PDF"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M208 48H96c-8.8 0-16 7.2-16 16v384c0 8.8 7.2 16 16 16h80v48H96c-35.3 0-64-28.7-64-64V64C32 28.7 60.7 0 96 0h133.5c17 0 33.3 6.7 45.3 18.7l122.5 122.6c12 12 18.7 28.3 18.7 45.3v149.5h-48v-128h-88c-39.8 0-72-32.2-72-72v-88zm140.1 112L256 67.9V136c0 13.3 10.7 24 24 24zM240 380h32c33.1 0 60 26.9 60 60s-26.9 60-60 60h-12v28c0 11-9 20-20 20s-20-9-20-20V400c0-11 9-20 20-20m32 80c11 0 20-9 20-20s-9-20-20-20h-12v40zm96-80h32c28.7 0 52 23.3 52 52v64c0 28.7-23.3 52-52 52h-32c-11 0-20-9-20-20V400c0-11 9-20 20-20m32 128c6.6 0 12-5.4 12-12v-64c0-6.6-5.4-12-12-12h-12v88zm76-108c0-11 9-20 20-20h48c11 0 20 9 20 20s-9 20-20 20h-28v24h28c11 0 20 9 20 20s-9 20-20 20h-28v44c0 11-9 20-20 20s-20-9-20-20z"/></svg></span></a> <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@inproceedings{Zhi-2026-Symmetry,&#10;    author = {Yefan Zhi and Yao Lu and Masoud Akbarzadeh},&#10;    title = {Point group symmetry of polyhedral diagrams in graphic statics},&#10;    booktitle = {Proceedings of the IASS 2026 Symposium: R-Evolution of Shapes: Sustainability, Re-Use, and new Design Paradigms},&#10;    address = {Turin, Italy},&#10;    year = {2026}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
 </ul>
 </div>
 
@@ -3974,11 +3999,11 @@
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
-      Yefan Zhi
+      Not Committed Yet, Yefan Zhi
     </nav>
   </span>
 
