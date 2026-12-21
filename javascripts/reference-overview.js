@@ -38,9 +38,20 @@
       var target = event.target.closest("[data-tip]");
       if (target && !target.contains(event.relatedTarget)) tip.hidden = true;
     });
+    // At the click, not only when the next page has loaded
+    // 点击时就隐藏，不等下一页加载完
+    root.addEventListener("click", hideTip);
+  }
+
+  // navigation.instant swaps the content without a mouseout, and the tooltip is outside the content, so hide it here.
+  // navigation.instant 换页时不会触发 mouseout，而提示框在正文之外，会留在新页面上，所以在这里隐藏。
+  function hideTip() {
+    var tip = document.querySelector(".ref-tip");
+    if (tip) tip.hidden = true;
   }
 
   function setup() {
+    hideTip();
     document.querySelectorAll(".ref-diagram").forEach(function (diagram) {
       if (diagram.dataset.ready) return;
       diagram.dataset.ready = "1";
