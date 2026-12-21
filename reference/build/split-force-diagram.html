@@ -1374,6 +1374,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1421,6 +1425,29 @@
   
   <span class="md-ellipsis">
     Example Files
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="flip-form-force.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flip Form Force
     
   </span>
   
@@ -1490,6 +1517,29 @@
   
   <span class="md-ellipsis">
     Tie Form And Force
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="change-global-cell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Change Global Cell
     
   </span>
   
@@ -3774,7 +3824,7 @@
 <h1 id="split-force-diagram"><img src="../../components/SplitForceDiagram.png" class="ref-icon" alt=""> Split Force Diagram<a class="headerlink" href="#split-force-diagram" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>Split Force Diagram</code></span><span>Location <code>Build</code>, section 3</span></div>
 
-<div class="ref-description"><p>Split a force diagram with overlapping cells into clusters without overlap. Each closed Brep is one cell, and several Breps can be in the same place. An integer program makes each cell positive or negative, so that as few faces as possible are left unmatched. Connected cells with the same sign then form a cluster.</p><ul><li>Brep Graph: Pairs the matching faces one to one, and builds a PFoam from the pairs. If there are several valid ways to pair them, Solution Index (i) selects one.</li><li>Clusters Only: Finds the clusters without pairing the faces, so there are no links and Force PFoam (Fc) is empty.</li><li>Factor (F) separates the cells in each moved cluster, as in Cell Separator.</li><li>Self-stressed: All faces are paired, so there are no external forces.</li></ul><p>The preview shows the clusters moved apart along Vector (V), colored as a force PFoam: blue for positive cells, red for negative cells, darker for larger faces, and dark green for faces with external forces. Gray curves link the paired faces in different clusters. Bake adds the moved Breps, one group per cluster, and the links to Rhino.</p></div>
+<div class="ref-description"><p>Split a force diagram with overlapping cells into clusters without overlap. Each closed Brep is one cell, and several Breps can be in the same place. An integer program makes each cell positive or negative, so that as few faces as possible are left unmatched. Connected cells with the same sign then form a cluster.</p><ul><li>Brep Graph: Pairs the matching faces one to one, and builds a PFoam from the pairs. If there are several valid ways to pair them, Solution Index (i) selects one.</li><li>Clusters Only: Finds the clusters without pairing the faces, so there are no links and Force PFoam (Fc) is empty.</li><li>Factor (F) separates the cells in each moved cluster, as in Cell Separator.</li><li>Self-stressed: All faces are paired, so there are no external forces.</li></ul><p>The preview shows the clusters moved apart along Vector (V), colored as a force PFoam: blue for positive cells, red for negative cells, darker for larger faces, and dark green for faces with external forces. White curves link the paired faces in different clusters. Bake adds the moved Breps, one group per cluster, and the links to Rhino.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
@@ -3782,7 +3832,7 @@
 <div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Closed Breps that form the force diagram, one per cell</p></div></div>
 <div class="ref-row"><div class="ref-name">Absolute Tolerance <span class="ref-nick">(t)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Distance within which Brep vertices are merged, in model units</p><p class="ref-default">Default: <code>0.1</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Solution Index <span class="ref-nick">(i)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Index of the solution, starting from 0. Not used with Clusters Only</p><p class="ref-default">Default: <code>0</code></p></div></div>
-<div class="ref-row"><div class="ref-name">Vector <span class="ref-nick">(V)</span></div><div class="ref-type">Vector</div><div class="ref-text"><p>Direction to lay out the clusters. Its length sets the gap between clusters, relative to the size of the force diagram in this direction</p><p class="ref-default">Default: <code>0,0,1</code></p></div></div>
+<div class="ref-row"><div class="ref-name">Vector <span class="ref-nick">(V)</span></div><div class="ref-type">Vector</div><div class="ref-text"><p>Direction to lay out the clusters. Its length is the step from one cluster to the next, relative to the size of the largest cluster in this direction before Factor (F) separates its cells: 1 puts the clusters next to each other, 1.5 leaves a gap of half that size. With Factor above 0, a larger length may be needed to avoid overlap</p><p class="ref-default">Default: <code>0,0,1.5</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Factor <span class="ref-nick">(F)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Amount of separation of the cells in each moved cluster, as in Cell Separator: from 0 (no separation) to just below 1. Larger values move the cells farther apart</p><p class="ref-default">Default: <code>0</code></p></div></div>
 </div>
 
@@ -3797,7 +3847,7 @@
 
 <div class="ref-card ref-menu">
 <div class="ref-row"><div class="ref-name">Clusters Only</div><div class="ref-text"></div></div>
-<div class="ref-row"><div class="ref-name">Requires Symmetry</div><div class="ref-text">Among the best sign choices, use the one with the largest total signed volume.</div></div>
+<div class="ref-row"><div class="ref-name">Maximize Signed Volume</div><div class="ref-text">Among the best sign choices, use the one with the largest total signed volume. Usually the result is more intuitive and symmetric.</div></div>
 <div class="ref-row"><div class="ref-name">Allows Overlap</div><div class="ref-text">Allow cells in the same place to be in the same cluster.</div></div>
 <div class="ref-row"><div class="ref-name">Random Seed 1</div><div class="ref-text">Seed for the integer program.</div></div>
 <div class="ref-row"><div class="ref-name">Random Seed 2</div><div class="ref-text">Seed for dividing the clusters, only used with Clusters Only.</div></div>

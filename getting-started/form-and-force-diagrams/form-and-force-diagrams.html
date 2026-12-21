@@ -1459,6 +1459,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1506,6 +1510,29 @@
   
   <span class="md-ellipsis">
     Example Files
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build/flip-form-force.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flip Form Force
     
   </span>
   
@@ -1575,6 +1602,29 @@
   
   <span class="md-ellipsis">
     Tie Form And Force
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/build/change-global-cell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Change Global Cell
     
   </span>
   
@@ -3919,7 +3969,7 @@
 </figure>
 <h2 id="external-forces-and-the-global-cell">External forces and the global cell<a class="headerlink" href="#external-forces-and-the-global-cell" title="Permanent link">&para;</a></h2>
 <p>The outer faces of the force diagram represent the <strong>external forces</strong>, that is, the applied loads and the reactions at the supports. Together they form the <strong>global cell</strong>. As it is also closed, the structure as a whole is in equilibrium.</p>
-<p><a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> takes the cell with the largest surface area, normally the outer boundary, as the global cell. A diagram without a global cell has no external forces, and its structure is <strong>self-stressed</strong>.</p>
+<p><a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> takes the cell with the largest surface area, normally the outer boundary, as the global cell. A diagram without a global cell has no external forces, and its structure is <strong>self-stressed</strong>. To build one, turn on <strong>Self-stressed (No Global Cell)</strong> in the right-click menu of <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>. To use another cell as the global cell, use <a class="clink" href="../../reference/build/change-global-cell.html"><img src="../../components/ChangeGlobalCell.png" class="cin"> <code>Change Global Cell</code></a>.</p>
 <h2 id="compression-and-tension">Compression and tension<a class="headerlink" href="#compression-and-tension" title="Permanent link">&para;</a></h2>
 <figure>
 <table>
@@ -3955,7 +4005,7 @@
 <p><code>0. Introduction to data types → (1) PFoam - A unified data type for both force and form diagrams</code><br>
 <code>0. Introduction to data types → (2) Get elements of a PFoam</code></p>
 </div>
-<p>Both diagrams use the same data type, <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a>. A PFoam is linked to its dual, so a single wire carries both diagrams. <a class="clink" href="../../reference/build/switch-form-force.html"><img src="../../components/SwitchFormForce.png" class="cin"> <code>Switch Form Force</code></a> gets one from the other.</p>
+<p>Both diagrams use the same data type, <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a>. A PFoam is linked to its dual, so a single wire carries both diagrams. <a class="clink" href="../../reference/build/switch-form-force.html"><img src="../../components/SwitchFormForce.png" class="cin"> <code>Switch Form Force</code></a> gets one from the other. <a class="clink" href="../../reference/build/flip-form-force.html"><img src="../../components/FlipFormForce.png" class="cin"> <code>Flip Form Force</code></a> swaps their roles: the form becomes a force diagram, and the force becomes its form.</p>
 <p><a class="clink" href="../../reference/check-elements/explode-pfoam.html"><img src="../../components/ExplodePFoam.png" class="cin"> <code>Explode PFoam</code></a> splits a PFoam into its elements: <a class="clink" href="../../reference/basic-param/pfvertex.html"><img src="../../components/PFVertex.png" class="cin"> <code>PFVertex</code></a>, <a class="clink" href="../../reference/basic-param/pfedge.html"><img src="../../components/PFEdge.png" class="cin"> <code>PFEdge</code></a>, <a class="clink" href="../../reference/basic-param/pfface.html"><img src="../../components/PFFace.png" class="cin"> <code>PFFace</code></a>, and <a class="clink" href="../../reference/basic-param/pfcell.html"><img src="../../components/PFCell.png" class="cin"> <code>PFCell</code></a>. Every element has an <strong>ID</strong>, which other components use to select it. For example, <a class="clink" href="../../reference/check-elements/display-pfedge-id.html"><img src="../../components/DisplayPFEdgeID.png" class="cin"> <code>Display PFEdge ID</code></a> shows the IDs of the edges to constrain.</p>
 <p class="annotate">Edges and faces come in pairs, as <strong>half-edges</strong> and <strong>half-faces</strong>. The two halves have the same geometry, opposite directions, and opposite IDs, such as <code>5</code> and <code>-5</code>. (1)</p>
 <ol>
@@ -3999,11 +4049,11 @@
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
-      Yefan Zhi
+      Not Committed Yet, Yefan Zhi
     </nav>
   </span>
 
