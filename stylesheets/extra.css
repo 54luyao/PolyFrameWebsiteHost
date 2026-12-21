@@ -656,3 +656,29 @@
 .md-typeset :target {
   --md-scroll-margin: 5.1rem;
 }
+
+/* Pros and cons in comparison tables: <span class="pro">…</span> and <span class="con">…</span> */
+.md-typeset .pro::before,
+.md-typeset .con::before {
+  display: inline-block;
+  width: 1.1em;
+  font-weight: 700;
+}
+
+.md-typeset .pro::before {
+  content: "✓";
+  color: #2e9e44;
+}
+
+.md-typeset .con::before {
+  content: "✗";
+  color: #d32f2f;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .pro::before {
+  color: #5cd07a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .con::before {
+  color: #ff6b6b;
+}
