@@ -3824,7 +3824,7 @@
 <h1 id="pfbuild"><img src="../../components/PFBuild.png" class="ref-icon" alt=""> PFBuild<a class="headerlink" href="#pfbuild" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>PFBuild</code></span><span>Location <code>Build</code>, section 2</span></div>
 
-<div class="ref-description"><p>Build a force diagram, Force PFoam (Fc), from the faces of Brep (B), and its dual, Form PFoam (Fm). Faces, edges and vertices that coincide are merged, and the faces are then assembled into closed cells. The cell with the largest surface area, normally the outer boundary, becomes the global cell, whose faces represent the external forces.</p><p>Each vertex of Fm is at the centroid of its dual cell, so the edges of Fm are generally not yet perpendicular to their dual faces. Use PFPerp to make them perpendicular.</p></div>
+<div class="ref-description"><p>Build a force diagram, Force PFoam (Fc), from the faces of Brep (B), and its dual, Form PFoam (Fm). Faces, edges and vertices that coincide are merged, and the faces are then assembled into closed cells. The cell with the largest surface area, normally the outer boundary, becomes the global cell, whose faces represent the external forces.</p><p>Each vertex of Fm is at the centroid of its dual cell, so the edges of Fm are generally not yet perpendicular to their dual faces. Use PFPerp to make them perpendicular.</p><p>The cells must form one whole, joined face to face. Parts that meet only along an edge or at a point, or that are separate, give an error, and the problematic geometry is baked in orange in the &lt;&lt;Error_Geometry&gt;&gt; layer.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
