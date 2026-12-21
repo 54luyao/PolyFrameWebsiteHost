@@ -3830,7 +3830,7 @@
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>PFoam to planarize, form or force</p></div></div>
-<div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Breps to planarize together. Vertices within 0.1 model units of each other are merged</p></div></div>
+<div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Breps to planarize together. Vertices closer than Merge Tolerance (right-click menu) are merged</p></div></div>
 <div class="ref-row"><div class="ref-name">Max Iteration <span class="ref-nick">(I)</span></div><div class="ref-type">Integer</div><div class="ref-text"><p>Maximum number of iterations</p><p class="ref-default">Default: <code>500</code></p></div></div>
 <div class="ref-row"><div class="ref-name">Deviation <span class="ref-nick">(D)</span></div><div class="ref-type">Number</div><div class="ref-text"><p>Allowed distance from a vertex to the plane of its face, in model units. The solver stops when no vertex moves more than this in one iteration</p><p class="ref-default">Default: <code>0.01</code></p></div></div>
 </div>
@@ -3840,6 +3840,12 @@
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>Planarized PFoam. Empty if PFoam (PF) is not provided</p></div></div>
 <div class="ref-row"><div class="ref-name">Brep <span class="ref-nick">(B)</span></div><div class="ref-type">Brep <span class="ref-access">list</span></div><div class="ref-text"><p>Planarized faces, one Brep per face. Empty if Brep (B) is not provided</p></div></div>
+</div>
+
+<h2 id="right-click-menu" class="ref-title">Right-click menu<a class="headerlink" href="#right-click-menu" title="Permanent link">&para;</a></h2>
+
+<div class="ref-card ref-menu">
+<div class="ref-row"><div class="ref-name">Merge Tolerance</div><div class="ref-text">Vertices of Brep (B) within this distance of each other are merged, in model units. Reduce it for small models. The default is 0.1.</div></div>
 </div>
 
 
