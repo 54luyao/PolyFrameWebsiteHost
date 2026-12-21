@@ -3824,7 +3824,7 @@
 <h1 id="pftransform"><img src="../../components/PFTransform.png" class="ref-icon" alt=""> PFTransform<a class="headerlink" href="#pftransform" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>PFTransform</code></span><span>Location <code>Build</code>, section 3</span></div>
 
-<div class="ref-description"><p>Move a vertex of a PFoam (PF) along one of its edges. The other vertices follow, to keep edge directions and planar faces where possible.</p><p>In a form diagram, some edges can still change direction and are then no longer perpendicular to their dual faces. The constraints stored in PF are not considered.</p></div>
+<div class="ref-description"><p>Move a vertex of a PFoam (PF) along one of its edges. The other end of the edge stays in place, and the other vertices move as little as possible so that all edges keep their directions. The faces stay planar, and the form and force diagrams stay perpendicular. External forces keep their directions and lengths.</p><p>Some diagrams have few degrees of freedom, so many vertices move, up to scaling the whole diagram. There is a warning if edges are reversed, because compression then becomes tension and vice versa. The constraints stored in PF are not considered.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
