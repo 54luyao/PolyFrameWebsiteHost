@@ -666,7 +666,7 @@
   
   
   <span class="md-ellipsis">
-    Two workflows
+    Two methods to solve the form
     
   </span>
   
@@ -3973,6 +3973,19 @@
 <h2 id="external-forces-and-the-global-cell">External forces and the global cell<a class="headerlink" href="#external-forces-and-the-global-cell" title="Permanent link">&para;</a></h2>
 <p>The outer faces of the force diagram represent the <strong>external forces</strong>, that is, the applied loads and the reactions at the supports. Together they form the <strong>global cell</strong>. As it is also closed, the structure as a whole is in equilibrium.</p>
 <p><a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> takes the cell with the largest surface area, normally the outer boundary, as the global cell. A diagram without a global cell has no external forces, and its structure is <strong>self-stressed</strong>. To build one, turn on <strong>Self-stressed (No Global Cell)</strong> in the right-click menu of <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>. To use another cell as the global cell, use <a class="clink" href="../../reference/build/change-global-cell.html"><img src="../../components/ChangeGlobalCell.png" class="cin"> <code>Change Global Cell</code></a>.</p>
+<figure>
+<p><img alt="" class="w50" src="self-stressed.png" /></p>
+<figcaption>
+<p class="annotate">A self-stressed structure, with compression in blue and tension in red. This is the icon of PolyFrame 2 (1)</p>
+<ol>
+<li>
+<div class="admonition example-inline">
+<p class="admonition-title">Example File</p>
+<code>4. Tension-compression combined form-finding → (1) Self-stressed force diagram</code></div>
+</li>
+</ol>
+</figcaption>
+</figure>
 <h2 id="compression-and-tension">Compression and tension<a class="headerlink" href="#compression-and-tension" title="Permanent link">&para;</a></h2>
 <figure>
 <table>
@@ -3984,15 +3997,15 @@
 </thead>
 <tbody>
 <tr>
-<td>Blue</td>
+<td><svg class="force-key compression" viewBox="0 0 48 12" aria-hidden="true"><path d="M2 6H46"/></svg> Blue</td>
 <td>Compression</td>
 </tr>
 <tr>
-<td>Red</td>
+<td><svg class="force-key tension" viewBox="0 0 48 12" aria-hidden="true"><path d="M2 6H46"/></svg> Red</td>
 <td>Tension</td>
 </tr>
 <tr>
-<td>Green</td>
+<td><svg class="force-key external" viewBox="0 0 48 12" aria-hidden="true"><path d="M2 6H36"/><path class="head" d="M34 0.5L47 6L34 11.5Z"/></svg> Green</td>
 <td>External forces</td>
 </tr>
 </tbody>
@@ -4005,15 +4018,19 @@
 <p>In the <strong>form diagram</strong>, the color of a member shows whether it is in compression or tension.</p>
 <p>In the <strong>force diagram</strong>, the colors follow the cells. Every cell is either in compression or in tension, and its faces are blue or red accordingly. Faces of external forces are always green.</p>
 <figure>
-<p><img alt="" class="w170" src="colors.png" /></p>
+<p><img alt="" class="w140" src="three-colors.png" /></p>
 <figcaption>
-<p class="annotate">One force diagram (left) and two of its forms: mostly in compression (middle) and mostly in tension (right). Here, only the loads are green. In PolyFrame, the outer faces of the support reactions are green too (1)</p>
+<p class="annotate">A force diagram (left) and its form (right), merged from a compression and a tension diagram with <a class="clink" href="../../reference/build/merge-force-diagrams.html"><img src="../../components/MergeForceDiagrams.png" class="cin"> <code>Merge Force Diagrams</code></a> (1)</p>
 <ol>
-<li>Image adapted from: Y. Lu, M. Hablicsek, and M. Akbarzadeh, “<a href="https://doi.org/10.1016/j.cad.2023.103620">Algebraic 3D Graphic Statics with Edge and Vertex Constraints: A Comprehensive Approach to Extend the Solution Space for Polyhedral Form-Finding</a>,” <em>Computer-Aided Design</em>, vol. 166, p. 103620, 2024. <a href="https://psl.design.upenn.edu/wp-content/uploads/2023/10/1-s2.0-S0010448523001525-main.pdf" title="Download PDF"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M208 48H96c-8.8 0-16 7.2-16 16v384c0 8.8 7.2 16 16 16h80v48H96c-35.3 0-64-28.7-64-64V64C32 28.7 60.7 0 96 0h133.5c17 0 33.3 6.7 45.3 18.7l122.5 122.6c12 12 18.7 28.3 18.7 45.3v149.5h-48v-128h-88c-39.8 0-72-32.2-72-72v-88zm140.1 112L256 67.9V136c0 13.3 10.7 24 24 24zM240 380h32c33.1 0 60 26.9 60 60s-26.9 60-60 60h-12v28c0 11-9 20-20 20s-20-9-20-20V400c0-11 9-20 20-20m32 80c11 0 20-9 20-20s-9-20-20-20h-12v40zm96-80h32c28.7 0 52 23.3 52 52v64c0 28.7-23.3 52-52 52h-32c-11 0-20-9-20-20V400c0-11 9-20 20-20m32 128c6.6 0 12-5.4 12-12v-64c0-6.6-5.4-12-12-12h-12v88zm76-108c0-11 9-20 20-20h48c11 0 20 9 20 20s-9 20-20 20h-28v24h28c11 0 20 9 20 20s-9 20-20 20h-28v44c0 11-9 20-20 20s-20-9-20-20z"/></svg></span></a> <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Lu-2024-Graphic-Statics,&#10;    author = {Lu, Yao and Hablicsek, M{&#92;&#39;a}rton and Akbarzadeh, Masoud},&#10;    title = {Algebraic 3D Graphic Statics with Edge and Vertex Constraints: A Comprehensive Approach to Extend the Solution Space for Polyhedral Form-Finding},&#10;    journal = {Computer-Aided Design},&#10;    volume = {166},&#10;    pages = {103620},&#10;    year = {2024},&#10;    doi = {10.1016/j.cad.2023.103620}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+<li>
+<div class="admonition example-inline">
+<p class="admonition-title">Example File</p>
+<code>4. Tension-compression combined form-finding → (2) Merge force diagrams</code></div>
+</li>
 </ol>
 </figcaption>
 </figure>
-<p>The color of a face <strong>does not always match</strong> its member in the form. The direction of a member can be reversed during form-finding, which turns compression into tension, or tension into compression. In the figure, all cells of the force diagram are in compression, but both bridges also have red members. To see which members are in compression or tension, look at the form diagram.</p>
+<p>The color of a face <strong>does not always match</strong> its member in the form. The direction of a member can be reversed during form-finding, which turns compression into tension, or tension into compression. To see which members are in compression or tension, look at the form diagram.</p>
 <p>Use <a class="clink" href="../../reference/build/flip-force-direction.html"><img src="../../components/FlipForceDirection.png" class="cin"> <code>Flip Force Direction</code></a> to swap compression and tension without changing the geometry. To see the forces as the thickness of the members, use <a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a>.</p>
 <h2 id="pfoam">PFoam<a class="headerlink" href="#pfoam" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
@@ -4021,7 +4038,7 @@
 <p><code>0. Introduction to data types → (1) PFoam - A unified data type for both force and form diagrams</code><br>
 <code>0. Introduction to data types → (2) Get elements of a PFoam</code></p>
 </div>
-<p>Both diagrams use the same data type, <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a>. A PFoam is linked to its dual, so a single wire carries both diagrams. <a class="clink" href="../../reference/build/switch-form-force.html"><img src="../../components/SwitchFormForce.png" class="cin"> <code>Switch Form Force</code></a> gets one from the other. <a class="clink" href="../../reference/build/flip-form-force.html"><img src="../../components/FlipFormForce.png" class="cin"> <code>Flip Form Force</code></a> swaps their roles: the form becomes a force diagram, and the force becomes its form.</p>
+<p>Both diagrams use the same data type, <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a>. A PFoam is linked to its dual, so a single wire carries both diagrams. <a class="clink" href="../../reference/build/switch-form-force.html"><img src="../../components/SwitchFormForce.png" class="cin"> <code>Switch Form Force</code></a> gets one from the other.</p>
 <p><a class="clink" href="../../reference/check-elements/explode-pfoam.html"><img src="../../components/ExplodePFoam.png" class="cin"> <code>Explode PFoam</code></a> splits a PFoam into its elements: <a class="clink" href="../../reference/basic-param/pfvertex.html"><img src="../../components/PFVertex.png" class="cin"> <code>PFVertex</code></a>, <a class="clink" href="../../reference/basic-param/pfedge.html"><img src="../../components/PFEdge.png" class="cin"> <code>PFEdge</code></a>, <a class="clink" href="../../reference/basic-param/pfface.html"><img src="../../components/PFFace.png" class="cin"> <code>PFFace</code></a>, and <a class="clink" href="../../reference/basic-param/pfcell.html"><img src="../../components/PFCell.png" class="cin"> <code>PFCell</code></a>. Every element has an <strong>ID</strong>, which other components use to select it. For example, <a class="clink" href="../../reference/check-elements/display-pfedge-id.html"><img src="../../components/DisplayPFEdgeID.png" class="cin"> <code>Display PFEdge ID</code></a> shows the IDs of the edges to constrain.</p>
 <p class="annotate">Edges and faces come in pairs, as <strong>half-edges</strong> and <strong>half-faces</strong>. The two halves have the same geometry, opposite directions, and opposite IDs, such as <code>5</code> and <code>-5</code>. (1)</p>
 <ol>
@@ -4054,7 +4071,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 06:08:37 UTC">December 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 16:48:29 UTC">December 22, 2026</span>
   </span>
 
     
@@ -4123,13 +4140,13 @@
         
         
           
-          <a href="../two-workflows/two-workflows.html" class="md-footer__link md-footer__link--next" aria-label="Next: Two workflows">
+          <a href="../two-workflows/two-workflows.html" class="md-footer__link md-footer__link--next" aria-label="Next: Two methods to solve the form">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Two workflows
+                Two methods to solve the form
               </div>
             </div>
             <div class="md-footer__button md-icon">

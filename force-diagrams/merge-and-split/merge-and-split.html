@@ -583,7 +583,7 @@
   
   
   <span class="md-ellipsis">
-    Two workflows
+    Two methods to solve the form
     
   </span>
   
@@ -3930,6 +3930,12 @@
 <p><code>4. Tension-compression combined form-finding → (3) Split force diagram</code></p>
 </div>
 <p><a class="clink" href="../../reference/build/split-force-diagram.html"><img src="../../components/SplitForceDiagram.png" class="cin"> <code>Split Force Diagram</code></a> goes the other way. Give it closed Breps that may overlap, one per cell. It gives each cell a positive or negative sign, so that as many faces as possible match, and separates the cells into clusters without overlap. Its preview lays out the clusters side by side so that you can see them, in the colors of a force diagram: blue for positive cells, red for negative cells, and green for faces with external forces. White curves link the faces that match across clusters. <code>Vector</code> sets the direction and the spacing of the clusters, <code>Factor</code> pulls the cells of each cluster apart, and Bake adds the moved cells and the links to Rhino. When several sign choices are equally good, the right-click option <strong>Maximize Signed Volume</strong> picks the one with the largest total signed volume, which is usually more intuitive and symmetric.</p>
+<figure>
+<p><img alt="" class="w60" src="split.png" /></p>
+<figcaption>
+<p>A force diagram split into four clusters without overlap (left) and its form (right). White curves link the matching faces</p>
+</figcaption>
+</figure>
 <p>It also pairs the matching faces and outputs the complete force diagram, <code>Force PFoam</code>. If there are several ways to pair them, choose one with <code>Solution Index</code>.</p>
 <div class="admonition example-block">
 <p class="admonition-title">References</p>
@@ -3957,7 +3963,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 03:48:26 UTC">December 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 16:48:29 UTC">December 22, 2026</span>
   </span>
 
     

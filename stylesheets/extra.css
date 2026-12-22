@@ -1,7 +1,10 @@
 /* image */
   /* component inline icon */
   .cin {
-    height: 1em !important; 
+    /* stay inline inside figure captions (Material makes figure images block) */
+    display: inline-block !important;
+    margin: 0 !important;
+    height: 1em !important;
     vertical-align: -0.2em !important;
   }
 
@@ -233,6 +236,32 @@
     display: none !important;
   }
 
+
+/* lines and arrow in the color table of Form and force diagrams; colors taken from three-colors.png */
+  .md-typeset svg.force-key {
+    width: 3.2em;
+    height: 0.8em;
+    margin-right: 0.5em;
+    vertical-align: -0.05em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .md-typeset svg.force-key .head {
+    fill: currentcolor;
+    stroke: none;
+  }
+
+  .force-key.compression { color: #1e65ab; }
+  .force-key.tension { color: #b30a30; }
+  .force-key.external { color: #005f00; }
+
+  /* dark mode: brighter, to stand out from the dark background */
+  [data-md-color-scheme="slate"] .force-key.compression { color: #4d94dc; }
+  [data-md-color-scheme="slate"] .force-key.tension { color: #e8436a; }
+  [data-md-color-scheme="slate"] .force-key.external { color: #3da63d; }
 
 /* links to the component reference */
   .md-typeset a.clink code {
