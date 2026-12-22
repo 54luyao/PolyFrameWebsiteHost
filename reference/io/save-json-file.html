@@ -3824,14 +3824,14 @@
 <h1 id="save-json-file"><img src="../../components/SaveJsonFile.png" class="ref-icon" alt=""> Save Json File<a class="headerlink" href="#save-json-file" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>SaveJsonFile</code></span><span>Location <code>IO</code>, section 2</span></div>
 
-<div class="ref-description"><p>Save a PFoam (PF) and its dual to a Json file for Web Tools. The message confirms that the file is saved. An existing file with the same name is overwritten.</p></div>
+<div class="ref-description"><p>Save a PFoam (PF) and its dual to a Json file for Web Tools when Save is clicked. If File Name (N) is empty, Save asks for it. An existing file is overwritten only after confirmation.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">PFoam <span class="ref-nick">(PF)</span></div><div class="ref-type"><a href="../basic-param/pfoam.html">PFoam</a></div><div class="ref-text"><p>PFoam to save, form or force. It must have a dual</p></div></div>
-<div class="ref-row"><div class="ref-name">File Name <span class="ref-nick">(N)</span></div><div class="ref-type">Text</div><div class="ref-text"><p>Name of the file, without the extension .json</p></div></div>
-<div class="ref-row"><div class="ref-name">Directory <span class="ref-nick">(P)</span></div><div class="ref-type">Text</div><div class="ref-text"><p>Folder to save the file in. It must exist</p></div></div>
+<div class="ref-row"><div class="ref-name">File Name <span class="ref-nick">(N)</span></div><div class="ref-type">Text</div><div class="ref-text"><p>Name of the file, without the extension .json. If empty, Save asks for it</p></div></div>
+<div class="ref-row"><div class="ref-name">Directory <span class="ref-nick">(P)</span></div><div class="ref-type">Text</div><div class="ref-text"><p>Folder to save the file in when Save is clicked. It must exist</p></div></div>
 </div>
 
 <h2 id="example-files" class="ref-title">Example files<a class="headerlink" href="#example-files" title="Permanent link">&para;</a></h2>
