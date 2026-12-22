@@ -968,12 +968,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../case-studies/case-studies.html" class="md-nav__link">
+      <a href="../more-examples/more-examples.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Case studies
+    More examples
     
   </span>
   
@@ -3948,13 +3948,33 @@
 <p class="admonition-title">Example File</p>
 <p><code>2. Form-finding using iterative method → (3) A simple bridge that is over-constrained</code></p>
 </div>
-<p>Constraints are <strong>averaged</strong> with the equilibrium, so they may not be met exactly. If there are too many, the solver does not converge, and the result is a compromise between the two. To hit the targets exactly, use the <a href="../algebraic-method/algebraic-method.html">algebraic method</a>.</p>
+<p>In each iteration, every edge proposes new positions for its two ends, so that it is perpendicular to its face and has its target length, if any. Every vertex constraint proposes the closest position that meets it. Each vertex then moves to the <strong>weighted average</strong> of its proposed positions, with <code>Coefficient</code> as the weight of a constrained edge or vertex. Neither equilibrium nor the constraints are strictly enforced.</p>
+<ul>
+<li>If one form can satisfy both, the solver can approach it, and the constraints are met approximately.</li>
+<li>If no such form exists, the form is <strong>over-constrained</strong>. The solver settles on a compromise that is neither in exact equilibrium nor exactly on the targets, and <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> usually shows <code>Not Converged</code>. A larger <code>Coefficient</code> brings the form closer to the targets, usually at the cost of equilibrium.</li>
+</ul>
+<p><code>Converged</code> only means that the angles are below <code>Deviation</code>. It does not check the constraints, so compare the result with the targets.</p>
+<p>To meet the constraints exactly, use the <a href="../algebraic-method/algebraic-method.html">algebraic method</a>. It also needs constraints that are compatible with equilibrium.</p>
 <h2 id="flip-form-and-force-advanced">Flip form and force (advanced)<a class="headerlink" href="#flip-form-and-force-advanced" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
 <p><code>2. Form-finding using iterative method → (4) Flip form force (advanced)</code></p>
 </div>
-<p><a class="clink" href="../../reference/build/flip-form-force.html"><img src="../../components/FlipFormForce.png" class="cin"> <code>Flip Form Force</code></a> uses the form diagram as a new force diagram, and the force diagram as its form. Find the new form with <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> as above.</p>
+<p>Normally you design the force diagram, and the form follows from it. <a class="clink" href="../../reference/build/flip-form-force.html"><img src="../../components/FlipFormForce.png" class="cin"> <code>Flip Form Force</code></a> swaps the two roles, so you can <strong>design the form directly</strong>, and then use <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> to make it funicular.</p>
+<ol>
+<li>Model the form you want as closed cells that share whole faces. The edges of the cells will be the members. The example uses a 3D Voronoi diagram in a box.</li>
+<li>Connect the cells to <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>. For now they are the force diagram, and <code>Form PFoam</code> is its dual.</li>
+<li>Connect <code>Form PFoam</code> to <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a>. This moves only the dual, not the cells you modeled.</li>
+<li>Connect the result to <a class="clink" href="../../reference/build/flip-form-force.html"><img src="../../components/FlipFormForce.png" class="cin"> <code>Flip Form Force</code></a>. The cells you modeled are now <code>Form PFoam</code>, and the dual is now <code>Force PFoam</code>.</li>
+<li>Connect the new <code>Form PFoam</code> to <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> again. This time your form moves, until its members are perpendicular to the faces of the new force diagram.</li>
+<li>Use <a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a> to show the forces as the thickness of the members.</li>
+</ol>
+<p>The better step 3 converges, the less your form has to change in step 5. If you skip step 3, as in the other branch of the example, the flipped form keeps the shape you modeled, but it is generally <strong>not in equilibrium</strong>, and the thickness of its pipes does not show real forces.</p>
+<p><code>Close Open Cells</code> decides what happens at the boundary:</p>
+<ul>
+<li><code>True</code> (default): all edges you modeled become members, and an external force is added at every outer vertex.</li>
+<li><code>False</code>: the edges on the outer boundary are left out, and the edges that reach the boundary from inside become the external forces.</li>
+</ul>
 <h2 id="flat-faces">Flat faces<a class="headerlink" href="#flat-faces" title="Permanent link">&para;</a></h2>
 <p><a class="clink" href="../../reference/build/pfplanarize.html"><img src="../../components/PFPlanarize.png" class="cin"> <code>PFPlanarize</code></a> moves the vertices until all faces are planar. It can also flatten Breps with slightly twisted faces before <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>.</p>
 <div class="admonition example-block">
@@ -3983,7 +4003,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 06:08:37 UTC">December 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 21:18:35 UTC">December 22, 2026</span>
   </span>
 
     
