@@ -3824,7 +3824,7 @@
 <h1 id="pfpipe"><img src="../../components/PFPipe.png" class="ref-icon" alt=""> PFPipe<a class="headerlink" href="#pfpipe" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>PFPipe</code></span><span>Location <code>Build</code>, section 6</span></div>
 
-<div class="ref-description"><p>Create a pipe along every internal edge of a form diagram, so that the pipe sizes show the forces. The radius follows the square root of the force, which is the area of the dual face.</p><p>If neither Min Radius (R0) nor Max Radius (R1) is provided, the largest radius is 1/20 of the average edge length. If only one is provided, the other radii are proportional to the square root of the force. If both are provided, the radii are spread between them.</p><p>Compression is blue and tension is red. Larger forces have darker colors. Baked pipes are placed on the layer _Pipes with these colors. The external forces can be shown as arrows (see the right-click options). The arrows are not output, and Bake adds them to the layer _Pipes with the pipes.</p></div>
+<div class="ref-description"><p>Create a pipe along every internal edge of a form diagram, so that the pipe sizes show the forces. The radius follows the square root of the force, which is the area of the dual face.</p><p>If neither Min Radius (R0) nor Max Radius (R1) is provided, the largest radius is 1/20 of the average edge length. If only one is provided, the other radii are proportional to the square root of the force. If both are provided, the radii are spread between them. Internal edges of zero length (not longer than the document tolerance) give an error.</p><p>Compression is blue and tension is red. Larger forces have darker colors. Baked pipes are placed on the layer _Pipes with these colors. The external forces can be shown as arrows (see the right-click options). The arrows are not output, and Bake adds them to the layer _Pipes with the pipes.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
@@ -3855,8 +3855,8 @@
 
 <ul>
 <li><code>2. Form-finding using iterative method → (4) Flip form force (advanced)</code></li>
+<li><code>4. Tension-compression combined form-finding → (1) Self-stressed force diagram</code></li>
 <li><code>4. Tension-compression combined form-finding → (3) Split force diagram</code></li>
-<li><code>6. Visualization → (1) Pipe representation</code></li>
 </ul>
 
 
