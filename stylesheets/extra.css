@@ -665,27 +665,6 @@
     background-color: var(--md-typeset-a-color);
   }
 
-/* 新增：固定在顶部的 "under construction" 横幅，见 overrides/main.html。 */
-/* New: the "under construction" banner fixed at the top, see overrides/main.html. */
-.site-banner {
-  padding: .25rem .8rem;
-  background: #e0e0e0;
-  color: #000000de;
-  font-size: .7rem;
-  font-weight: 500;
-  line-height: 1rem;
-  text-align: center;
-}
-
-[data-md-color-scheme="slate"] .site-banner {
-  background: #424242;
-  color: #ffffffde;
-}
-
-.md-typeset :target {
-  --md-scroll-margin: 5.1rem;
-}
-
 /* Pros and cons in comparison tables: <span class="pro">…</span> and <span class="con">…</span> */
 .md-typeset .pro::before,
 .md-typeset .con::before {
