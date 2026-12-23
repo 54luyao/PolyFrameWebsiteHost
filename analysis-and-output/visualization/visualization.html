@@ -1030,9 +1030,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#look-inside" class="md-nav__link">
+  <a href="#cell-separator" class="md-nav__link">
     <span class="md-ellipsis">
-      Look inside
+      Cell separator
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labels-and-arrows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Labels and arrows
     </span>
   </a>
   
@@ -3911,31 +3920,65 @@
 
 
 <h1 id="visualization">Visualization<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h1>
+<p>There are three main ways to draw the diagrams as solids. Which one to use depends on the diagram you want to show.</p>
+<figure>
+<p><img alt="" class="w120" src="methods.svg" /></p>
+<figcaption>
+<p><a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a> shows the form diagram, <a class="clink" href="../../reference/build/cell-separator.html"><img src="../../components/CellSeparator.png" class="cin"> <code>Cell Separator</code></a> shows the force diagram, and <a class="clink" href="../../reference/build/quick-minkowski-sum.html"><img src="../../components/QuickMinkowskiSum.png" class="cin"> <code>Quick Minkowski Sum</code></a> shows both</p>
+</figcaption>
+</figure>
 <h2 id="pipes">Pipes<a class="headerlink" href="#pipes" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
 <p><code>6. Visualization → (1) Pipe representation</code></p>
 </div>
-<p><a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a> draws every member of a form diagram as a pipe. A larger force gives a thicker pipe and a darker color, blue for compression and red for tension. Set the smallest and largest radius with <code>Min Radius</code> and <code>Max Radius</code>. Baked pipes keep their colors.</p>
+<p><a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a> draws every member of a form diagram as a pipe. A larger force gives a thicker pipe and a darker color, blue for compression and red for tension. Baked pipes keep their colors.</p>
+<figure>
+<p><img alt="" src="pipe-radius.svg" /></p>
+<figcaption>
+<p>The members of the form diagram (left) become pipes (right), with radii from the force diagram (middle). All numbers are relative: the smallest force and the smallest radius are 1</p>
+</figcaption>
+</figure>
+<p>The radius follows the square root of the force, so the cross-section area of a pipe is proportional to the area of its dual face. Set the size with <code>Max Radius</code> or <code>Min Radius</code>. If you set both, the radii are spread between them, and the areas are no longer proportional to the forces.</p>
+<p>To show the external forces as solid arrows, right-click and choose one of the <strong>Show External Forces</strong> options. With <strong>Relative to Magnitude</strong>, as in the figure, the arrows follow the same rule as the pipes. With <strong>Fixed Size</strong>, they are all as thick as the largest pipe.</p>
 <p>For lines that do not come from a form diagram, such as the results of <a href="../matrix-analysis/matrix-analysis.html">Matrix analysis</a>, use <a class="clink" href="../../reference/numerical/pfpipe-with-line.html"><img src="../../components/PFPipeWithLine.png" class="cin"> <code>PFPipe With Line</code></a>.</p>
 <h2 id="minkowski-sum">Minkowski sum<a class="headerlink" href="#minkowski-sum" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
 <p><code>6. Visualization → (2) Minkowski sum</code></p>
 </div>
+<p>A Minkowski sum combines the form and force diagrams into one solid model. It is built from the dual elements:</p>
+<ol>
+<li>Every <strong>node</strong> of the form is replaced by its dual force cell.</li>
+<li>Every <strong>member</strong> becomes a prism that links two cells. Its cross-section is the dual face, which both cells share.</li>
+</ol>
+<p>The two diagrams fit together because they are reciprocal: every member is perpendicular to its dual face, so the prisms are straight. As the area of a face is the magnitude of the force, a member with twice the force has twice the cross-section area. All members then have the same stress, which makes the model a good start for designing the real structure.</p>
 <figure>
 <p><img alt="" src="minkowski-sum.gif" /></p>
 <figcaption>
-<p>From the force diagram to the form diagram</p>
+<p>Changing the factor turns the force diagram into the form diagram</p>
 </figcaption>
 </figure>
-<p>A Minkowski sum shows both diagrams in one solid. Each node of the form is replaced by its force cell, and each member by a prism with the shape of its face. The size of a member shows its force, so it is also a good start for designing the real structure.</p>
-<ul>
-<li><a class="clink" href="../../reference/build/quick-minkowski-sum.html"><img src="../../components/QuickMinkowskiSum.png" class="cin"> <code>Quick Minkowski Sum</code></a> has a single <code>Factor</code>: 0 is the force diagram, and 1 is the form diagram.</li>
-<li><a class="clink" href="../../reference/build/minkowski-sum.html"><img src="../../components/MinkowskiSum.png" class="cin"> <code>Minkowski Sum</code></a> sets the scales of the two diagrams separately.</li>
-</ul>
-<p>Right-click to show or hide the nodes and the links.</p>
-<h2 id="look-inside">Look inside<a class="headerlink" href="#look-inside" title="Permanent link">&para;</a></h2>
+<p><a class="clink" href="../../reference/build/quick-minkowski-sum.html"><img src="../../components/QuickMinkowskiSum.png" class="cin"> <code>Quick Minkowski Sum</code></a> blends the two diagrams with a single <code>Factor</code> from 0 to 1. The form is scaled by <code>Factor</code>, which sets the length of the members. The force cells are scaled by 1 − <code>Factor</code>, which sets their thickness.</p>
+<figure>
+<p><img alt="" src="minkowski-factor.svg" /></p>
+<figcaption>
+<p>A cube of six force cells and its form, at different factors</p>
+</figcaption>
+</figure>
+<p>At 0, the members have no length and the cells touch, which gives the force diagram. At 1, the cells shrink to points and the members to lines, which gives the form diagram. The factor only changes the scales. The directions of the members and the ratios between the forces stay the same.</p>
+<p>To set the two scales separately, for example to keep the form at full size and only change the thickness, use <a class="clink" href="../../reference/build/minkowski-sum.html"><img src="../../components/MinkowskiSum.png" class="cin"> <code>Minkowski Sum</code></a>. In both components, right-click to show or hide the nodes and the links.</p>
+<h2 id="cell-separator">Cell separator<a class="headerlink" href="#cell-separator" title="Permanent link">&para;</a></h2>
+<p>The outer faces of a force diagram hide the cells inside. <a class="clink" href="../../reference/build/cell-separator.html"><img src="../../components/CellSeparator.png" class="cin"> <code>Cell Separator</code></a> moves the cells apart, so that you can see how the inside is divided.</p>
+<figure>
+<p><img alt="" class="w110" src="cell-separator.svg" /></p>
+<figcaption>
+<p>Separating the six cells of a cube</p>
+</figcaption>
+</figure>
+<p>The cells keep their size and shape, and only move away from the center. <code>Factor</code> sets the distance, from 0 (no separation) to just below 1. Unlike in a Minkowski sum, the cells are not linked, and the distance between them has no structural meaning.</p>
+<p>It also works on a form diagram, where the cells are drawn in gray. The output <code>Brep</code> gives one Brep per cell.</p>
+<h2 id="labels-and-arrows">Labels and arrows<a class="headerlink" href="#labels-and-arrows" title="Permanent link">&para;</a></h2>
 <figure>
 <table>
 <thead>
@@ -3945,10 +3988,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><a class="clink" href="../../reference/build/cell-separator.html"><img src="../../components/CellSeparator.png" class="cin"> <code>Cell Separator</code></a></td>
-<td>The cells, moved apart</td>
-</tr>
 <tr>
 <td><a class="clink" href="../../reference/check-elements/display-pfedge-force.html"><img src="../../components/DisplayPFEdgeForce.png" class="cin"> <code>Display PFEdge Force</code></a></td>
 <td>Forces of the members</td>
@@ -3968,7 +4007,7 @@
 </tbody>
 </table>
 <figcaption>
-<p>Components to look inside a diagram</p>
+<p>Components for labels and arrows</p>
 </figcaption>
 </figure>
 <h2 id="get-the-geometry">Get the geometry<a class="headerlink" href="#get-the-geometry" title="Permanent link">&para;</a></h2>
@@ -3994,7 +4033,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 22, 2026 03:48:26 UTC">December 22, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 17:20:07 UTC">December 23, 2026</span>
   </span>
 
     
